@@ -155,6 +155,25 @@ The DSM 7 x86-64 package was built as `BiblioFuseNAS-0.1.0-0068-x86_64.spk` (SHA
 extracted and inspected locally with the same result. Build 0068 was installed and tested
 on physical Synology hardware before release.
 
+Docker `0.1.16` carries publisher chapter labels in the EPUB browser reader — see
+[v0.1.16 release notes](releases/v0.1.16.md). It was anonymously fetched and inspected
+through the public GHCR registry API on 2026-12-06 (registry token obtained with no
+credentials, confirming public visibility). The OCI index contains `linux/amd64` and
+`linux/arm64` images plus provenance/SBOM attestation manifests, and `latest`, `0.1` and
+`0.1.16` all resolve to it. Both images' four layers were downloaded and listed directly:
+the base layers hold only expected Alpine/busybox and ca-certificates files, one layer
+holds only the stripped static BiblioFuse executable at `/usr/local/bin/bibliofuse`, and
+the final layer holds only the empty `/config`, `/cache` and `/library` directories — no
+source tree, `Dockerfile`, code-extension files, or absolute local machine paths,
+usernames or credentials in any layer or embedded in either binary (the only
+`PRIVATE KEY` strings are Go standard-library PEM labels). The multi-platform digest is
+`sha256:4e684fa9afc318d8cb1fa2ad8c8ce69819c1b733a9fa64bfa19ebb3bbeac51f2`.
+The DSM 7 x86-64 package was built as `BiblioFuseNAS-0.1.0-0069-x86_64.spk` (SHA-256
+`863db425c968483ae4879e747284b768c137aab4aa44094e67d28c88f7960194`); its archive was
+extracted and inspected locally with the same result. Build 0069 has not been separately
+installed on physical Synology hardware; it differs from the tested 0068 build only in the
+EPUB navigation change.
+
 ## Validation
 
 - [ ] Fresh-install Docker Compose on amd64.

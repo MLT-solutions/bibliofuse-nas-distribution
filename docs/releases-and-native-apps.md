@@ -28,7 +28,7 @@ boundary.
 
 ## Synology package compatibility
 
-Install `BiblioFuseNAS-0.1.0-0068-x86_64.spk` only with
+Install `BiblioFuseNAS-0.1.0-0069-x86_64.spk` only with
 BiblioFuse for iOS 2.1.15 or later.
 Tag and rating sync needs BiblioFuse for iOS 2.1.17 or later.
 
