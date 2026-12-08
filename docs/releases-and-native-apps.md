@@ -28,11 +28,13 @@ boundary.
 
 ## Synology package compatibility
 
-Install `BiblioFuseNAS-0.1.0-0083-x86_64.spk` only with
+Install `BiblioFuseNAS-0.1.0-0084-x86_64.spk` only with
 BiblioFuse for iOS 2.1.15 or later.
 Tag and rating sync needs BiblioFuse for iOS 2.1.17 or later.
 Compressing a NAS book from a phone or tablet (Compress & Replace or Save Compressed Copy on
 Host) needs BiblioFuse for iOS 2.1.23 or BiblioFuse for Android 2.0.20 or later.
+Deleting a NAS book from a phone or tablet needs BiblioFuse for iOS 2.1.23 (build 144) or
+BiblioFuse for Android 2.0.21 or later.
 
 Release notes and [bibliofuse.com](https://bibliofuse.com) are authoritative for the
 version a user installs.

@@ -199,6 +199,16 @@ separately installed on physical Synology hardware. Host compression was exercis
 development builds; the two rename-state fixes in this build are covered by automated tests
 only.
 
+Docker `0.1.18` adds Delete for paired devices (`DELETE /api/book/{id}`) — see
+[v0.1.18 release notes](releases/v0.1.18.md). It was anonymously fetched and inspected through
+the public GHCR registry API on 2026-12-08. `latest`, `0.1` and `0.1.18` resolve to the same
+multi-platform index (`linux/amd64`, `linux/arm64`). All four layers of both images were
+downloaded and listed: expected Alpine and ca-certificates files, one layer holding only the
+BiblioFuse executable, and the empty `/config`, `/cache` and `/library` directories. No source
+files, absolute local paths, usernames, private LAN addresses or credentials were found. The
+multi-platform digest is
+`sha256:7b929e931e97f225f668ba6a0eaef852a5a4da4b877218ed681325f451fd9bba`.
+
 ## Validation
 
 - [ ] Fresh-install Docker Compose on amd64.
