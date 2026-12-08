@@ -174,6 +174,31 @@ extracted and inspected locally with the same result. Build 0069 has not been se
 installed on physical Synology hardware; it differs from the tested 0068 build only in the
 EPUB navigation change.
 
+Docker `0.1.17` carries host-side single-book compression for native clients, Delete in the
+web library, and rename-state carry-over checked by file content — see
+[v0.1.17 release notes](releases/v0.1.17.md). It was anonymously fetched and inspected through
+the public GHCR registry API on 2026-12-08 (registry token obtained with no credentials,
+confirming public visibility). The OCI index contains `linux/amd64` and `linux/arm64` images
+plus provenance/SBOM attestation manifests, and `latest`, `0.1` and `0.1.17` all resolve to
+it. Both images' four layers were downloaded and listed directly: the base layers hold only
+expected Alpine/busybox and ca-certificates files, one layer holds only the stripped static
+BiblioFuse executable at `/usr/local/bin/bibliofuse`, and the final layer holds only the empty
+`/config`, `/cache` and `/library` directories — no source tree, `Dockerfile`, code-extension
+files, or absolute local machine paths, usernames, private LAN addresses or credentials in
+any layer or embedded in either binary (the only `PRIVATE KEY` strings are Go standard-library
+PEM labels). The multi-platform digest is
+`sha256:7c1e2105490bf2bd7e1fec9b38db008bd5f93baf4bc3c87704fcfa61f03a2301`.
+The DSM 7 x86-64 package was built as `BiblioFuseNAS-0.1.0-0083-x86_64.spk` (SHA-256
+`f687f36b4c318e7a9dcd269affb9d52d67c601a02e51f55a79c98b9560a85e97`); its archive was
+extracted and inspected locally: the server executable and the bundled libwebp `cwebp`
+encoder (both static and stripped), package metadata, scripts, UI resources, the port-config
+file and `LICENSES.txt`, with no source tree, no `Dockerfile`, no code-extension files, no
+absolute local machine paths and no secrets; the only private addresses are the
+`192.168.0.x` placeholder examples in the Tailscale help text. Build 0083 has not been
+separately installed on physical Synology hardware. Host compression was exercised on earlier
+development builds; the two rename-state fixes in this build are covered by automated tests
+only.
+
 ## Validation
 
 - [ ] Fresh-install Docker Compose on amd64.
