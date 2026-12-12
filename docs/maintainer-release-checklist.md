@@ -250,3 +250,17 @@ multi-platform digest is
 - [ ] Keep Premium wording attached to native-client streaming, not Docker web use.
 - [ ] Set honest NAS performance expectations and recommend Mac/PC hosting for the
       smoothest reading experience.
+
+Docker `0.1.19` adds NAS host book rename and upload support for native clients — see
+[v0.1.19 release notes](releases/v0.1.19.md). The public GHCR manifest was retrieved without
+credentials after the tagged-source workflow completed successfully on 2026-12-12. Its OCI
+index contains `linux/amd64` and `linux/arm64` manifests plus two attestation manifests; the
+multi-platform digest is
+`sha256:a98f63096dae963eafa0c4aa635af7ae02d8df2b82d70bac4b3cf1dd1a1115e2`.
+The DSM 7 x86-64 package was built as `BiblioFuseNAS-0.1.0-0085-x86_64.spk` (SHA-256
+`e28cde1458f6e026eea1f8c15aa4f09a0bcf6c8c9faee5b8fe05823c34e9a920`) and inspected locally:
+the outer archive and inner package contain only the static server and cwebp binaries,
+package metadata/scripts, licenses and UI assets; no source tree, forbidden code extensions,
+absolute local paths, credentials or private network addresses were found. The UI contains
+only generic `192.168.0.x` subnet-router help examples. Build 0085 was not installed on
+physical Synology hardware before publication.
