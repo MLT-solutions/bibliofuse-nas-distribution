@@ -264,3 +264,19 @@ package metadata/scripts, licenses and UI assets; no source tree, forbidden code
 absolute local paths, credentials or private network addresses were found. The UI contains
 only generic `192.168.0.x` subnet-router help examples. Build 0085 was not installed on
 physical Synology hardware before publication.
+
+Docker `0.1.20` replaces the NAS placeholder cover so Chinese, Japanese and Korean titles no longer
+show as question marks — see [v0.1.20 release notes](releases/v0.1.20.md). The public GHCR manifest was
+retrieved without credentials after the tagged-source workflow completed successfully on 2026-12-15;
+`latest`, `0.1` and `0.1.20` resolve to the same index. Its OCI index contains `linux/amd64` and
+`linux/arm64` manifests plus two attestation manifests; the multi-platform digest is
+`sha256:e74f0d6eb2b87b5a749a9297312ed562fecb5dabd65d8ce726e9437eeab5f8b8`.
+All four layers of both images were downloaded and listed: expected Alpine files, one layer holding
+only the BiblioFuse executable, and the empty `/config`, `/cache` and `/library` directories. No source
+files, Dockerfile, absolute local paths, usernames, credentials or private network addresses were found
+(the only private address literals are the generic `192.168.0.x` Tailscale help examples).
+The DSM 7 x86-64 package was built as `BiblioFuseNAS-0.1.0-0086-x86_64.spk` (SHA-256
+`329c1d18f9aca6246e0662077d296a4e4186251ecc2d65dd4821f9bfa2969142`) and inspected locally: the outer
+archive and inner package contain only the static server and cwebp binaries, package metadata/scripts,
+licenses and UI assets, with the same clean result. Build 0086 was not installed on physical Synology
+hardware before publication.
