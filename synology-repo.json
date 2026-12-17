@@ -2,10 +2,10 @@
   "packages": [
     {
       "package": "BiblioFuseNAS",
-      "version": "0.1.0-0086",
+      "version": "0.1.21-0089",
       "dname": "BiblioFuse NAS",
       "desc": "Private ebook and comic library with a free browser reader.",
-      "link": "https://github.com/MLT-solutions/bibliofuse-nas-distribution/releases/download/v0.1.20/BiblioFuseNAS-0.1.0-0086-x86_64.spk",
+      "link": "https://github.com/MLT-solutions/bibliofuse-nas-distribution/releases/download/v0.1.21/BiblioFuseNAS-0.1.21-0089-x86_64.spk",
       "thumbnail": [
         "https://mlt-solutions.github.io/bibliofuse-nas-distribution/icon_64.png"
       ],
@@ -23,8 +23,8 @@
       "distributor_url": "https://bibliofuse.com",
       "maintainer": "MLT Solutions",
       "maintainer_url": "https://bibliofuse.com",
-      "md5": "ebba6aa059ba375bbf05fb28ffd1bb7a",
-      "size": 14301184,
+      "md5": "dfae8b953b4dfd245e133a5f1a9652c8",
+      "size": 14310912,
       "startable": "yes"
     }
   ]
